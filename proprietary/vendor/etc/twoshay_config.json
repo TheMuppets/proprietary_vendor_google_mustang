@@ -3,6 +3,7 @@
 		{
 			"name": "default",
 			"device": "/dev/touch_offload",
+			"uclamp_min": 68,
 			"algorithms": [
 				{
 					"class": "SegmentationAlgorithm",
@@ -45,11 +46,11 @@
 				{
 					"class": "HoverRejectionAlgorithm",
 					"name": "hover",
-                                        "parameters": {
-                                                "weak_th": 0.6,
-                                                "confident_th": 5.0,
-                                                "min_time_th": 120000000
-                                        },
+					"parameters": {
+						"weak_th": 0.6,
+						"confident_th": 5.0,
+						"min_time_th": 120000000
+					},
 					"blocked_by": ["earcheek"]
 				},
 				{
@@ -95,7 +96,7 @@
 				{
 					"class": "GestureAlgorithm",
 					"name": "gesture",
-					"blocked_by": ["sensorfusion"],
+					"blocked_by": ["sensorfusion"]
 				},
 				{
 					"class": "TouchSuezAlgorithm",

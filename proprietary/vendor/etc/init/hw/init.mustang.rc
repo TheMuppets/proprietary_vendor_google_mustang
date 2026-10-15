@@ -93,8 +93,6 @@ on property:vendor.all.modules.ready=1
 
 # Start the twoshay touch service
 on property:sys.boot_completed=1
-    chown system input /dev/touch_offload
-    chmod 660 /dev/touch_offload
     start twoshay
 
 # Toggle high_sensitivity according to touch_sensitivity_mode

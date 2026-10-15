@@ -11,5 +11,6 @@
   "thread_dispatcher_enabled": true,
   "reg_on_delay_ms": 100,
   "bt_power_controlled_by_lpp": true,
-  "low_power_mode_enabled": true
+  "low_power_mode_enabled": true,
+  "using_realtime_thread": true
 }
