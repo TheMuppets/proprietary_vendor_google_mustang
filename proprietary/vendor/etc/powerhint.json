@@ -289,7 +289,20 @@
         "0",
         "1"
       ],
-      "ResetOnInit": true
+      "DefaultIndex": 1,
+      "ResetOnInit": true,
+      "Condition": "!disable_prefer_idle"
+    },
+    {
+      "Name": "AutoPreferIdle",
+      "Path": "/proc/vendor_sched/auto_prefer_idle",
+      "Values": [
+        "0",
+        "1"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true,
+      "Condition": "disable_prefer_idle"
     },
     {
       "Name": "CPUUtilThreshold",
@@ -377,6 +390,16 @@
       "DefaultIndex": 1,
       "ResetOnInit": true,
       "Condition": "enable_ptick"
+    },
+    {
+        "Name": "PTickAutoSpread",
+        "Path": "/proc/vendor_sched/ptick_auto_spread",
+        "Values": [
+          "0",
+          "1"
+        ],
+        "DefaultIndex": 1,
+        "ResetOnInit": true
     },
     {
       "Name": "TARampupMultiplier",
@@ -1049,6 +1072,49 @@
       "DefaultIndex": 0,
       "ResetOnInit": true,
       "Type": "Property"
+    },
+    {
+      "Name": "VIRTUAL-SKIN-CHARGE-BOOST",
+      "Path": "vendor.thermal.VIRTUAL-SKIN-CHARGE-BOOST.profile",
+      "Values": [
+        "",
+        "bodega"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true,
+      "Type": "Property"
+    },
+    {
+      "Name": "VIRTUAL-SKIN-CHARGE-WIRED",
+      "Path": "vendor.thermal.VIRTUAL-SKIN-CHARGE-WIRED.profile",
+      "Values": [
+        "",
+        "bodega"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true,
+      "Type": "Property"
+    },
+    {
+      "Name": "VIRTUAL-SKIN-CHARGE-PERSIST",
+      "Path": "vendor.thermal.VIRTUAL-SKIN-CHARGE-PERSIST.profile",
+      "Values": [
+        "",
+        "bodega"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true,
+      "Type": "Property"
+    },
+    {
+      "Name": "PRIORITY_CHARGING",
+      "Path": "/sys/class/power_supply/battery/priority_charging_enable",
+      "Values": [
+        "0",
+        "1"
+      ],
+      "WriteOnly": true,
+      "DefaultIndex": 0
     },
     {
       "Name": "CPU_BIG_AND_BIGMID_TSKIN_BYPASS",
@@ -2526,6 +2592,30 @@
       "Node": "AutoUclampMaxSt",
       "Duration": 0,
       "Value": "1024 1024 1024 1024"
+    },
+    {
+      "PowerHint": "BODEGA",
+      "Node": "VIRTUAL-SKIN-CHARGE-BOOST",
+      "Duration": 0,
+      "Value": "bodega"
+    },
+    {
+      "PowerHint": "BODEGA",
+      "Node": "VIRTUAL-SKIN-CHARGE-WIRED",
+      "Duration": 0,
+      "Value": "bodega"
+    },
+    {
+      "PowerHint": "BODEGA",
+      "Node": "VIRTUAL-SKIN-CHARGE-PERSIST",
+      "Duration": 0,
+      "Value": "bodega"
+    },
+    {
+      "PowerHint": "BODEGA",
+      "Node": "PRIORITY_CHARGING",
+      "Duration": 0,
+      "Value": "1"
     },
     {
       "PowerHint": "CAMERA_LAUNCH_EXTENDED",
@@ -4992,6 +5082,7 @@
       "UclampMin_Init": 231,
       "UclampMin_LoadUp": 480,
       "UclampMin_LoadReset": 480,
+      "UclampMin_LoadSpike": 700,
       "UclampMin_High": 480,
       "UclampMin_Low": 2,
       "UclampMax_EfficientBase": 500,
@@ -5030,6 +5121,7 @@
       "UclampMin_Init": 231,
       "UclampMin_LoadUp": 480,
       "UclampMin_LoadReset": 480,
+      "UclampMin_LoadSpike": 700,
       "UclampMin_High": 480,
       "UclampMin_Low": 2,
       "UclampMax_EfficientBase": 500,
@@ -5068,6 +5160,7 @@
       "UclampMin_Init": 231,
       "UclampMin_LoadUp": 480,
       "UclampMin_LoadReset": 480,
+      "UclampMin_LoadSpike": 700,
       "UclampMin_High": 480,
       "UclampMin_Low": 68,
       "UclampMax_EfficientBase": 500,
@@ -5107,6 +5200,7 @@
       "UclampMin_Init": 231,
       "UclampMin_LoadUp": 730,
       "UclampMin_LoadReset": 730,
+      "UclampMin_LoadSpike": 700,
       "UclampMin_High": 480,
       "UclampMin_Low": 2,
       "UclampMax_EfficientBase": 500,
@@ -5143,10 +5237,11 @@
       "PID_Do": 660.0,
       "PID_Du": 320.0,
       "UclampMin_On": true,
-      "UclampMin_Init": 440,
+      "UclampMin_Init": 960,
       "UclampMin_LoadUp": 730,
       "UclampMin_LoadReset": 730,
-      "UclampMin_High": 440,
+      "UclampMin_LoadSpike": 700,
+      "UclampMin_High": 990,
       "UclampMin_Low": 2,
       "UclampMax_EfficientBase": 500,
       "UclampMax_EfficientOffset": 200,

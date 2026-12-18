@@ -1296,6 +1296,14 @@
     <ctl name="EP2 TX Mixer BT_TX" value="1" />
   </path>
 
+  <path name="microphones -> ambisonics-capture-0">
+    <ctl name="EP6 TX Mixer INTERNAL_MIC_TX" value="1" />
+  </path>
+
+  <path name="back-microphones -> ambisonics-capture-0">
+    <path name="microphones -> ambisonics-capture-0" />
+  </path>
+
   <!-- voice-call dynamic route -->
   <path name="voice-call-downlink-0 -> speaker">
     <ctl name="TDM_0_RX Mixer EP5" value="1" />

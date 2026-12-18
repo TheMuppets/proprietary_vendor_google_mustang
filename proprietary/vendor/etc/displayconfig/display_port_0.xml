@@ -132,6 +132,16 @@
                 <brightness>0.089268461</brightness>
             </brightnessThrottlingPoint>
         </brightnessThrottlingMap>
+        <workDurationsThrottlingMap id="default">
+            <workDurationsThrottlingPair>
+                <thermalStatus>moderate</thermalStatus>
+                <thermalThrottlingWorkDurations>
+                    <lateWorkDuration>10500000</lateWorkDuration>
+                    <earlyWorkDuration>16600000</earlyWorkDuration>
+                    <appWorkDuration>24000000</appWorkDuration>
+                </thermalThrottlingWorkDurations>
+            </workDurationsThrottlingPair>
+        </workDurationsThrottlingMap>
     </thermalThrottling>
 
     <screenBrightnessRampFastDecrease>0.7047244</screenBrightnessRampFastDecrease>
@@ -235,6 +245,7 @@
           </point>
       </luxToMinimumNitsMap>
     </evenDimmer>
+
 
     <supportsVrr>true</supportsVrr>
 </displayConfiguration>

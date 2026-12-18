@@ -14,7 +14,8 @@
         "force_update_nv": 0,
         "update_nv_priority": ["region","persist","default"],
         "max_region_change_per_hour": 600,
-        "enable_radar_override": 0
+        "enable_radar_override": 0,
+	"sidelobe_cancellation_enable": 1
     },
     "dump_cfg": {
         "uwbs_crash_dump_enable": 1,

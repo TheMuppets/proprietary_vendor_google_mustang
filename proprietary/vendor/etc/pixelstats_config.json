@@ -407,5 +407,6 @@
       "serial_number": {"Source":  "File", "Path": "/sys/devices/platform/sswrp_dpu@ec00000/sswrp_dpu@ec00000:display-subsystem/secondary-panel/serial_number", "Required":  true}
     }
   },
-  "GGaugeHealthMonitorPath": "/dev/logbuffer_ggauge_health_monitor"
+  "GGaugeHealthMonitorPath": "/dev/logbuffer_ggauge_health_monitor",
+  "IommuSysfsPath": "/sys/kernel/iommu"
 }

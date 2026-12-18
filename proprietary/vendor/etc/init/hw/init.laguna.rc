@@ -481,6 +481,11 @@ on property:ro.debuggable=1
     write /sys/module/kgdboc/parameters/kgdboc ttyFIQ1
     write /sys/module/fiq_debugger/parameters/kgdb_enable 1
 
+# on userdebug and eng builds, enable sswrps dump on power_controller suspend
+# TODO(b/530484270): Remove this flag once it's no longer needed
+on property:ro.debuggable=1
+    write /sys/devices/platform/power_controller/dump_sswrp_on_suspend 1
+
 # Route touch_sensitivity_mode to persist
 on property:debug.touch_sensitivity_mode=0
     setprop persist.vendor.touch_sensitivity_mode 0

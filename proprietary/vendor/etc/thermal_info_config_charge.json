@@ -230,6 +230,56 @@
             "Multiplier":1
         },
         {
+            "Name":"VIRTUAL-SKIN-CHARGE-BOOST",
+            "Type":"UNKNOWN",
+            "VirtualSensor":true,
+            "TriggerSensor": ["north_therm", "charging_therm", "disp0_therm", "quiet_therm"],
+            "Formula":"WEIGHTED_AVG",
+            "Combination":["VIRTUAL-SKIN-CHARGE"],
+            "Coefficient":[1.0],
+            "HotThreshold":["NaN", 37.0, 39.0, 41.0, 42.0, 43.0, 45.0],
+            "HotHysteresis":[0.0, 0.0, 0.9, 0.9, 0.9, 0.9, 1.9],
+            "Multiplier":0.001,
+            "PollingDelay":300000,
+            "PassiveDelay":7000,
+            "PIDInfo": {
+                "K_Po":["NaN", "NaN", "NaN", "NaN", "NaN", 400, "NaN"],
+                "K_Pu":["NaN", "NaN", "NaN", "NaN", "NaN", 500, "NaN"],
+                "K_Io":["NaN", "NaN", "NaN", "NaN", "NaN", 149, "NaN"],
+                "K_Iu":["NaN", "NaN", "NaN", "NaN", "NaN", 25, "NaN"],
+                "K_D":["NaN", "NaN", "NaN", "NaN", "NaN", 0, "NaN"],
+                "I_Max":["NaN", "NaN", "NaN", "NaN", "NaN", 2115, "NaN"],
+                "S_Power":["NaN", "NaN", "NaN", "NaN", "NaN", 1595, "NaN"],
+                "MinAllocPower":["NaN", "NaN", "NaN", "NaN", "NaN", 0, "NaN"],
+                "MaxAllocPower":["NaN", "NaN", "NaN", "NaN", "NaN", 3710, "NaN"],
+                "I_Cutoff":["NaN", "NaN", "NaN", "NaN", "NaN", 4, "NaN"]
+            },
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "chg_mdis",
+                    "CdevWeightForPID": [1, 1, 1, 1, 1, 1, 1],
+                    "MaxReleaseStep": 1,
+                    "Disabled":true
+                }
+            ],
+            "Profile": [
+                {
+                    "Mode": "bodega",
+                    "BindedCdevInfo": [
+                        {
+                            "CdevRequest": "chg_mdis",
+                            "CdevWeightForPID": [1, 1, 1, 1, 1, 1, 1],
+                            "MaxReleaseStep": 1,
+                            "MaxThrottleStep": 4,
+                            "CdevCeiling": [0, 0, 10, 10, 10, 25, 26],
+                            "LimitInfo": [0, 0, 0, 0, 0, 0, 26],
+                            "CdevCeilingNotification": "/sys/devices/platform/google,cpm/priority_charging_mdis"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "Name":"VIRTUAL-SKIN-CHARGE-WIRED",
             "Type":"UNKNOWN",
             "VirtualSensor":true,
@@ -271,6 +321,18 @@
                     "CdevCeiling": [0, 25, 25, 25, 26, 26, 26],
                     "LimitInfo": [0, 0, 1, 1, 1, 26, 26]
                 }
+            ],
+            "Profile": [
+                {
+                    "Mode": "bodega",
+                    "BindedCdevInfo": [
+                        {
+                            "CdevRequest": "chg_mdis",
+                            "MaxReleaseStep": 1,
+                            "Disabled":true
+                        }
+                    ]
+                }
             ]
         },
         {
@@ -306,6 +368,18 @@
                     "CdevWeightForPID": [1, 1, 1, 1, 1, 1, 1],
                     "CdevCeiling": [0, 25, 25, 26, 26, 26, 26],
                     "LimitInfo": [0, 0, 1, 1, 26, 26, 26]
+                }
+            ],
+            "Profile": [
+                {
+                    "Mode": "bodega",
+                    "BindedCdevInfo": [
+                        {
+                            "CdevRequest": "chg_mdis",
+                            "MaxReleaseStep": 1,
+                            "Disabled":true
+                        }
+                    ]
                 }
             ]
         },
